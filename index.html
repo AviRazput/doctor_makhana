@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10b6b2" />
+    <title>Doctor Makhana — The Crispy Taste For Health</title>
+    <meta
+      name="description"
+      content="Doctor Makhana — roasted, light and crunchy makhana for everyday health. Order on WhatsApp."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #07121a;
+        --muted: #5d6b76;
+        --line: rgba(8, 24, 33, 0.1);
+        --shadow: 0 18px 50px rgba(8, 24, 33, 0.12);
+        --shadow-soft: 0 10px 30px rgba(8, 24, 33, 0.1);
+        --card: #ffffff;
+        --teal: #10b6b2;
+        --teal-2: #0aa29e;
+        --aqua: #dff9f7;
+        --pill: rgba(16, 182, 178, 0.12);
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 12px;
+        --max: 1120px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        line-height: 1.55;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .btn {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, opacity 120ms ease;
+        user-select: none;
+        white-space: nowrap;
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--teal), var(--teal-2));
+        color: #fff;
+        box-shadow: 0 16px 34px rgba(16, 182, 178, 0.28);
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 18px 40px rgba(16, 182, 178, 0.34);
+      }
+
+      .btn-ghost {
+        background: #fff;
+        color: var(--text);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 24px rgba(8, 24, 33, 0.06);
+      }
+
+      .btn-ghost:hover {
+        box-shadow: 0 12px 28px rgba(8, 24, 33, 0.09);
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--pill);
+        color: var(--teal-2);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Navbar */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.78);
+        border-bottom: 1px solid rgba(8, 24, 33, 0.08);
+      }
+
+      .nav-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(8, 24, 33, 0.12);
+        object-fit: cover;
+      }
+
+      .brand .name {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .brand .name strong {
+        font-size: 14px;
+        line-height: 1.2;
+        letter-spacing: 0.2px;
+      }
+
+      .brand .name span {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 18px;
+        color: rgba(7, 18, 26, 0.86);
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .nav-links a {
+        padding: 10px 10px;
+        border-radius: 999px;
+        transition: background 120ms ease;
+      }
+
+      .nav-links a:hover {
+        background: rgba(16, 182, 178, 0.1);
+      }
+
+      .hamburger {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        border: 1px solid rgba(8, 24, 33, 0.12);
+        background: #fff;
+        box-shadow: 0 10px 22px rgba(8, 24, 33, 0.06);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .hamburger .lines {
+        width: 18px;
+        height: 14px;
+        position: relative;
+      }
+
+      .hamburger .lines span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 2px;
+        border-radius: 99px;
+        background: rgba(7, 18, 26, 0.86);
+        transition: transform 180ms ease, top 180ms ease, opacity 180ms ease;
+      }
+
+      .hamburger .lines span:nth-child(1) {
+        top: 1px;
+      }
+
+      .hamburger .lines span:nth-child(2) {
+        top: 6px;
+      }
+
+      .hamburger .lines span:nth-child(3) {
+        top: 11px;
+      }
+
+      .nav-open .hamburger .lines span:nth-child(1) {
+        top: 6px;
+        transform: rotate(45deg);
+      }
+
+      .nav-open .hamburger .lines span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-open .hamburger .lines span:nth-child(3) {
+        top: 6px;
+        transform: rotate(-45deg);
+      }
+
+      .mobile-menu {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 220ms ease;
+        overflow: hidden;
+      }
+
+      .nav-open .mobile-menu {
+        grid-template-rows: 1fr;
+      }
+
+      .mobile-menu-inner {
+        overflow: hidden;
+        padding: 0 0 16px;
+      }
+
+      .mobile-links {
+        display: grid;
+        gap: 10px;
+        padding: 10px 0 14px;
+      }
+
+      .mobile-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        background: #fff;
+        box-shadow: 0 10px 24px rgba(8, 24, 33, 0.06);
+        font-weight: 800;
+        font-size: 14px;
+      }
+
+      .chev {
+        width: 18px;
+        height: 18px;
+        opacity: 0.65;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        padding: 28px 0 18px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -60px 0 auto;
+        height: 360px;
+        background: radial-gradient(closest-side, rgba(16, 182, 178, 0.12), rgba(16, 182, 178, 0) 70%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        display: grid;
+        gap: 20px;
+        align-items: center;
+      }
+
+      h1 {
+        margin: 12px 0 10px;
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-size: clamp(30px, 6.6vw, 52px);
+        line-height: 1.08;
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14.5px;
+        max-width: 52ch;
+      }
+
+      .hero-ctas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .hero-card {
+        background: linear-gradient(180deg, rgba(223, 249, 247, 0.65), rgba(223, 249, 247, 0));
+        border: 1px solid rgba(16, 182, 178, 0.14);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: 16px;
+        overflow: hidden;
+      }
+
+      .hero-product {
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        box-shadow: 0 18px 44px rgba(8, 24, 33, 0.12);
+        overflow: hidden;
+      }
+
+      .hero-product img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        transform: translateZ(0);
+      }
+
+      .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      /* Sections */
+      section {
+        padding: 26px 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .section-title h2 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+        font-weight: 900;
+      }
+
+      .section-title p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* Product section */
+      .product-grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .product-card {
+        background: var(--card);
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .product-card-inner {
+        padding: 16px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .product-media {
+        border-radius: 18px;
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        background: linear-gradient(180deg, rgba(223, 249, 247, 0.55), rgba(223, 249, 247, 0));
+        padding: 10px;
+        box-shadow: 0 14px 34px rgba(8, 24, 33, 0.08);
+      }
+
+      .product-media img {
+        width: 100%;
+        border-radius: 14px;
+        background: #fff;
+      }
+
+      .product-head {
+        display: grid;
+        gap: 6px;
+      }
+
+      .product-name {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+        margin: 0;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .price {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .price .now {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+      }
+
+      .price .was {
+        color: var(--muted);
+        text-decoration: line-through;
+        font-weight: 800;
+        font-size: 13px;
+      }
+
+      .rating {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .stars {
+        display: inline-flex;
+        gap: 2px;
+        color: #f7b733;
+        font-size: 14px;
+      }
+
+      .rating span {
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 12px;
+      }
+
+      .kv {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 6px;
+      }
+
+      .kv .item {
+        border-radius: 16px;
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        background: rgba(255, 255, 255, 0.8);
+        padding: 10px 12px;
+        box-shadow: 0 10px 24px rgba(8, 24, 33, 0.06);
+      }
+
+      .kv .k {
+        font-size: 11px;
+        letter-spacing: 0.28px;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 900;
+      }
+
+      .kv .v {
+        margin-top: 2px;
+        font-weight: 900;
+      }
+
+      .qty {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 12px;
+        border-radius: 18px;
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        background: #fff;
+        box-shadow: 0 12px 30px rgba(8, 24, 33, 0.06);
+      }
+
+      .qty .label {
+        display: grid;
+        gap: 2px;
+      }
+
+      .qty .label strong {
+        font-size: 13px;
+      }
+
+      .qty .label span {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .stepper {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 999px;
+        padding: 6px 8px;
+        border: 1px solid rgba(8, 24, 33, 0.12);
+        background: rgba(223, 249, 247, 0.55);
+      }
+
+      .stepper button {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(8, 24, 33, 0.12);
+        background: #fff;
+        cursor: pointer;
+        font-weight: 900;
+        font-size: 16px;
+        box-shadow: 0 10px 24px rgba(8, 24, 33, 0.06);
+      }
+
+      .stepper output {
+        min-width: 26px;
+        text-align: center;
+        font-weight: 900;
+        letter-spacing: 0.3px;
+      }
+
+      .product-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      /* Benefits */
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .benefit {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        background: linear-gradient(180deg, rgba(223, 249, 247, 0.5), rgba(255, 255, 255, 0.7));
+        box-shadow: 0 14px 34px rgba(8, 24, 33, 0.08);
+        padding: 14px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid rgba(16, 182, 178, 0.2);
+        box-shadow: 0 14px 34px rgba(8, 24, 33, 0.08);
+        display: grid;
+        place-items: center;
+        color: var(--teal-2);
+        flex: 0 0 auto;
+      }
+
+      .benefit strong {
+        display: block;
+        font-size: 14px;
+        letter-spacing: -0.01em;
+      }
+
+      .benefit span {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 12.5px;
+        font-weight: 650;
+      }
+
+      /* Highlight strip */
+      .strip {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(16, 182, 178, 0.18);
+        background: linear-gradient(135deg, rgba(16, 182, 178, 0.12), rgba(223, 249, 247, 0.55));
+        box-shadow: 0 18px 50px rgba(8, 24, 33, 0.1);
+        padding: 16px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .strip .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .pill {
+        background: #fff;
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        border-radius: 999px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 10px 24px rgba(8, 24, 33, 0.06);
+        font-weight: 900;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--teal-2);
+        box-shadow: 0 10px 22px rgba(16, 182, 178, 0.3);
+      }
+
+      /* Contact */
+      .contact-card {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(8, 24, 33, 0.08);
+        background: #fff;
+        box-shadow: var(--shadow);
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .contact-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .contact-row .left {
+        display: grid;
+        gap: 4px;
+      }
+
+      .contact-row .left strong {
+        font-size: 14px;
+      }
+
+      .contact-row .left a {
+        color: var(--muted);
+        font-weight: 800;
+      }
+
+      footer {
+        padding: 18px 0 92px;
+        color: rgba(93, 107, 118, 0.9);
+        font-size: 12px;
+        text-align: center;
+      }
+
+      /* Sticky mobile bottom bar */
+      .bottom-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(8, 24, 33, 0.08);
+      }
+
+      .bottom-cta-inner {
+        width: min(var(--max), calc(100% - 8px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      /* Desktop enhancements */
+      @media (min-width: 820px) {
+        .nav-inner {
+          height: 72px;
+        }
+
+        .hamburger {
+          display: none;
+        }
+
+        .nav-links {
+          display: flex;
+        }
+
+        .mobile-menu {
+          display: none;
+        }
+
+        .hero {
+          padding: 50px 0 20px;
+        }
+
+        .hero-grid {
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: 26px;
+        }
+
+        .hero-ctas {
+          display: flex;
+          gap: 12px;
+          width: fit-content;
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .product-card-inner {
+          grid-template-columns: 0.95fr 1.05fr;
+          align-items: start;
+          gap: 18px;
+          padding: 18px;
+        }
+
+        .benefits-grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+        }
+
+        .benefit {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .strip {
+          padding: 18px;
+        }
+
+        .strip .row {
+          grid-template-columns: repeat(4, 1fr);
+        }
+
+        .bottom-cta {
+          display: none;
+        }
+
+        footer {
+          padding-bottom: 32px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .btn,
+        .mobile-menu,
+        .hamburger .lines span {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav" id="top">
+      <div class="container">
+        <div class="nav-inner">
+          <a class="brand" href="#home" aria-label="Doctor Makhana home">
+            <img src="logo.jpg" alt="Doctor Makhana logo" />
+            <div class="name">
+              <strong>Doctor Makhana</strong>
+              <span>The Crispy Taste For Health</span>
+            </div>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary">
+            <a href="#home">Home</a>
+            <a href="#product">Product</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#contact">Contact</a>
+          </nav>
+
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span class="lines" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu" aria-label="Mobile menu">
+          <div class="mobile-menu-inner">
+            <div class="mobile-links">
+              <a href="#home" data-close-menu="true">
+                Home
+                <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M9 18l6-6-6-6"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#product" data-close-menu="true">
+                Product
+                <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M9 18l6-6-6-6"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#benefits" data-close-menu="true">
+                Benefits
+                <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M9 18l6-6-6-6"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#contact" data-close-menu="true">
+                Contact
+                <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M9 18l6-6-6-6"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-card">
+              <span class="chip">
+                <span aria-hidden="true">●</span>
+                Fresh health brand snacking
+              </span>
+
+              <h1>Healthy Snacking Made Crispy</h1>
+              <p>Roasted, light and crunchy makhana for everyday health.</p>
+
+              <div class="hero-badges" aria-label="Highlights">
+                <span class="chip">Roasted</span>
+                <span class="chip">Gluten Free</span>
+                <span class="chip">High Protein</span>
+              </div>
+
+              <div class="hero-ctas">
+                <button class="btn btn-primary" data-wa="buy">Buy Now</button>
+                <button class="btn btn-ghost" data-wa="whatsapp">WhatsApp Order</button>
+              </div>
+            </div>
+
+            <div class="hero-product" aria-label="Product preview">
+              <img src="product.jpg" alt="Doctor Makhana product pack" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product -->
+      <section id="product">
+        <div class="container">
+          <div class="section-title">
+            <h2>Product</h2>
+            <p>Premium single-pack offering</p>
+          </div>
+
+          <div class="product-grid">
+            <article class="product-card" aria-label="Doctor Makhana product card">
+              <div class="product-card-inner">
+                <div class="product-media">
+                  <img src="product.jpg" alt="Doctor Makhana pack" />
+                </div>
+
+                <div>
+                  <div class="product-head">
+                    <h3 class="product-name">Doctor Makhana</h3>
+                    <div class="meta-row">
+                      <div class="price" aria-label="Pricing">
+                        <span class="now">₹199</span>
+                        <span class="was">₹249</span>
+                      </div>
+                      <div class="rating" aria-label="Rating">
+                        <span class="stars" aria-hidden="true">★★★★★</span>
+                        <span>4.8</span>
+                      </div>
+                    </div>
+
+                    <div class="kv" aria-label="Key details">
+                      <div class="item">
+                        <div class="k">Pack size</div>
+                        <div class="v">100g</div>
+                      </div>
+                      <div class="item">
+                        <div class="k">Taste</div>
+                        <div class="v">Crispy</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="qty" aria-label="Quantity selector">
+                    <div class="label">
+                      <strong>Quantity</strong>
+                      <span>Easy reorder on WhatsApp</span>
+                    </div>
+
+                    <div class="stepper" role="group" aria-label="Adjust quantity">
+                      <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+                      <output id="qtyOut" aria-label="Selected quantity">1</output>
+                      <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+                    </div>
+                  </div>
+
+                  <div class="product-actions">
+                    <button class="btn btn-primary" data-wa="buy">Buy Now</button>
+                    <button class="btn btn-ghost" data-wa="whatsapp">WhatsApp Order</button>
+                  </div>
+
+                  <p style="margin: 12px 0 0; color: var(--muted); font-size: 13px; font-weight: 650">
+                    Minimal ingredients. Maximum crunch. Built for everyday snacking.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Benefits -->
+      <section id="benefits">
+        <div class="container">
+          <div class="section-title">
+            <h2>Benefits</h2>
+            <p>Clean, simple, health-first</p>
+          </div>
+
+          <div class="benefits-grid">
+            <div class="benefit">
+              <div class="icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Roasted Not Fried</strong>
+                <span>Light & satisfying, without the heaviness.</span>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <div class="icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M6 17c2 2 10 2 12 0"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M8 14c1.2-1.2 1.8-2.8 1.8-4.5C9.8 6 12 3 12 3s2.2 3 2.2 6.5c0 1.7.6 3.3 1.8 4.5"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>High in Protein</strong>
+                <span>Fuel your day with better snacking.</span>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <div class="icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 20h10"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M10 20V7a2 2 0 1 1 4 0v13"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M10 10h4"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Rich in Calcium</strong>
+                <span>Support strength, the tasty way.</span>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <div class="icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2v4"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M7 7l3 3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M17 7l-3 3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M6 22c0-6.6 2.7-12 6-12s6 5.4 6 12"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <strong>Gluten Free</strong>
+                <span>Clean snacking that feels good.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlight strip -->
+      <section aria-label="Product highlight strip">
+        <div class="container">
+          <div class="strip">
+            <div class="section-title" style="margin-bottom: 8px">
+              <h2 style="margin: 0">Made for everyday health</h2>
+              <p style="margin: 0">Simple. Premium. Fresh.</p>
+            </div>
+
+            <div class="row">
+              <div class="pill"><span class="dot" aria-hidden="true"></span>Fresh</div>
+              <div class="pill"><span class="dot" aria-hidden="true"></span>Clean</div>
+              <div class="pill"><span class="dot" aria-hidden="true"></span>Healthy</div>
+              <div class="pill"><span class="dot" aria-hidden="true"></span>Crispy Taste</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="container">
+          <div class="section-title">
+            <h2>Contact</h2>
+            <p>Fast ordering on WhatsApp</p>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-row">
+              <div class="left">
+                <strong>WhatsApp</strong>
+                <a href="tel:8989214183" aria-label="Call 8989214183">8989214183</a>
+              </div>
+              <button class="btn btn-primary" data-wa="whatsapp">Order on WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="container">© <span id="year"></span> Doctor Makhana. The Crispy Taste For Health.</div>
+      </footer>
+    </main>
+
+    <!-- Sticky mobile CTA -->
+    <div class="bottom-cta" role="region" aria-label="Quick order bar">
+      <div class="bottom-cta-inner">
+        <button class="btn btn-primary" data-wa="buy">Buy Now</button>
+        <button class="btn btn-ghost" data-wa="whatsapp">WhatsApp Order</button>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        const PHONE = "8989214183";
+        const PRODUCT_NAME = "Doctor Makhana";
+        const PACK = "100g";
+        const PREFILL = `Hi, I want to order ${PRODUCT_NAME} ${PACK}`;
+
+        const body = document.body;
+        const hamburger = document.getElementById("hamburger");
+        const year = document.getElementById("year");
+        const qtyOut = document.getElementById("qtyOut");
+        const qtyMinus = document.getElementById("qtyMinus");
+        const qtyPlus = document.getElementById("qtyPlus");
+
+        const openWhatsApp = () => {
+          const url = `https://wa.me/91${PHONE}?text=${encodeURIComponent(PREFILL)}`;
+          window.open(url, "_blank", "noopener,noreferrer");
+        };
+
+        const setNavOpen = (open) => {
+          body.classList.toggle("nav-open", open);
+          hamburger?.setAttribute("aria-expanded", String(open));
+          hamburger?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        };
+
+        hamburger?.addEventListener("click", () => {
+          setNavOpen(!body.classList.contains("nav-open"));
+        });
+
+        document.addEventListener("click", (e) => {
+          const t = e.target;
+          if (!(t instanceof Element)) return;
+
+          const wa = t.closest("[data-wa]");
+          if (wa) {
+            openWhatsApp();
+            return;
+          }
+
+          const close = t.closest("[data-close-menu]");
+          if (close) setNavOpen(false);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setNavOpen(false);
+        });
+
+        // Quantity selector (visual only; WhatsApp message stays exactly as requested)
+        let qty = 1;
+        const syncQty = () => {
+          if (qtyOut) qtyOut.textContent = String(qty);
+          qtyMinus?.toggleAttribute("disabled", qty <= 1);
+          if (qtyMinus) qtyMinus.style.opacity = qty <= 1 ? "0.6" : "1";
+        };
+
+        qtyMinus?.addEventListener("click", () => {
+          qty = Math.max(1, qty - 1);
+          syncQty();
+        });
+
+        qtyPlus?.addEventListener("click", () => {
+          qty = Math.min(20, qty + 1);
+          syncQty();
+        });
+
+        syncQty();
+        if (year) year.textContent = String(new Date().getFullYear());
+      })();
+    </script>
+  </body>
+</html>
+
